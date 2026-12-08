@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمینار رنگ ماهی - تعاملی زنده</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- بخش ورود -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container">
+            <div class="fish-animation">🐠</div>
+            <h2>خوش آمدید!</h2>
+            <p>لطفاً نام خود را وارد کنید تا در سمینار شرکت کنید</p>
+            <input type="text" id="userName" placeholder="نام شما..." maxlength="30" />
+            <button onclick="joinSeminar()">ورود به سمینار</button>
+            <div class="error-message" id="loginError"></div>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی سایت -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <!-- هدر -->
+        <header class="hero">
+            <div class="fish-container">
+                <div class="fish fish1">🐠</div>
+                <div class="fish fish2">🐟</div>
+                <div class="fish fish3">🐡</div>
+            </div>
+            <h1 class="fade-in">رنگ ماهی</h1>
+            <p class="subtitle fade-in">لباس استتار یا پیام مخفی؟</p>
+            <div class="user-info">
+                <span>👤 <span id="displayName"></span></span>
+                <span class="live-badge">🔴 زنده</span>
+            </div>
+        </header>
+
+        <!-- وضعیت سمینار -->
+        <section class="status-section">
+            <div class="status-box" id="statusBox">
+                <h3>⏳ در انتظار شروع سمینار...</h3>
+                <p>مدیر به زودی سوال اول را فعال می‌کند</p>
+            </div>
+        </section>
+
+        <!-- دکمه شناور چت -->
+        <button class="chat-bubble" id="chatBubble" onclick="toggleChat()" style="display: none;">
+            <span class="bubble-icon">💬</span>
+            <span class="bubble-badge" id="chatBadge">AI</span>
+        </button>
+
+        <!-- پنجره چت (مخفی) -->
+        <div class="chat-widget" id="chatWidget" style="display: none;">
+            <div class="chat-widget-header">
+                <div>
+                    <h3>🤖 دستیار هوشمند</h3>
+                    <p class="chat-widget-status">آنلاین</p>
+                </div>
+                <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+            </div>
+            
+            <div class="chat-widget-messages" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>سلام! من دستیار هوشمند سمینار رنگ ماهی هستم. 🐠</p>
+                        <p>می‌توانید از من سوالاتی مثل این بپرسید:</p>
+                        <ul>
+                            <li>چرا ماهی‌های مرجانی رنگارنگ هستند؟</li>
+                            <li>کروماتوفور چطور کار می‌کند؟</li>
+                            <li>تفاوت استتار و پیام‌دادن چیست؟</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-widget-input">
+                <textarea id="chatInput" placeholder="سوال خود را بپرسید..." rows="2"></textarea>
+                <button class="chat-send-btn" onclick="sendChatMessage()" id="chatSendBtn">
+                    <span>📤</span>
+                </button>
+            </div>
+            
+            <div class="chat-status" id="chatStatus"></div>
+        </div>
+
+        <!-- بخش سوال -->
+        <section class="question-section" id="questionSection" style="display: none;">
+            <div class="question-card">
+                <div class="question-header">
+                    <h2 id="questionTitle">سوال</h2>
+                    <span class="question-number" id="questionNumber"></span>
+                </div>
+                
+                <div class="question-text" id="questionText"></div>
+                
+                <!-- برای سوالات متنی -->
+                <div class="answer-input" id="textAnswer" style="display: none;">
+                    <textarea id="answerText" placeholder="پاسخ خود را بنویسید..." rows="4"></textarea>
+                    <button class="submit-btn" onclick="submitAnswer()" id="submitBtn">
+                        ارسال پاسخ
+                    </button>
+                </div>
+                
+                <!-- برای سوالات چندگزینه‌ای -->
+                <div class="answer-options" id="choiceAnswer" style="display: none;"></div>
+                
+                <div class="answer-status" id="answerStatus"></div>
+            </div>
+        </section>
+
+        <!-- بخش نتیجه نهایی -->
+        <section class="final-section" id="finalSection" style="display: none;">
+            <div class="final-card">
+                <h2>🎉 سمینار به پایان رسید</h2>
+                <div class="final-answer">
+                    <h3>پاسخ نهایی:</h3>
+                    <p>تغییر رنگ در ماهی‌ها می‌تواند <strong>هر دو</strong> نقش داشته باشد:</p>
+                    <ul>
+                        <li>🎭 <strong>استتار:</strong> پنهان‌شدن از شکارچی یا نزدیک‌شدن به شکار</li>
+                        <li>💬 <strong>پیام اجتماعی:</strong> ارتباط با ماهی‌های دیگر (تهاجم، جفت‌یابی، سلسله‌مراتب)</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <p><strong>نکته مهم:</strong> معنا و کاربرد رنگ به گونه، موقعیت و شرایط محیطی بستگی دارد و نباید تعمیم داد.</p>
+                    </div>
+                </div>
+                
+                <div class="mechanism">
+                    <h3>🔬 مکانیزم:</h3>
+                    <p>سلول‌های <strong>کروماتوفور</strong> در پوست ماهی‌ها این تغییرات را ممکن می‌سازند.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- منابع -->
+        <section class="resources">
+            <h2>📚 منابع</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="resource-icon">📊</span>
+                    <h3>پاورپوینت</h3>
+                    <p>دانلود پرزنتیشن کامل</p>
+                    <button onclick="window.open('https://gapgpt.ir/api/v1/canvas_pptx/438e7182-dd84-441a-b3ee-7a6d843de944.pptx')">دانلود</button>
+                </div>
+                
+                <div class="resource-card">
+                    <span class="resource-icon">🤖</span>
+                    <h3>بات بله</h3>
+                    <p>ربات اطلاع‌رسانی</p>
+                    <button onclick="alert('جستجو کنید: @FishColorSeminar_Bot')">مشاهده</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- فوتر -->
+        <footer>
+            <p>سمینار دانشی - رنگ ماهی 🐠</p>
+            <p>مدت: حدود 6 دقیقه | مخاطبان: پدران و مادران</p>
+        </footer>
+    </div>
+
+    <!-- پیغام‌های نوتیفیکیشن -->
+    <div class="notification" id="notification"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
